@@ -74,6 +74,18 @@ export const livePerformances: LivePerformance[] = [
     performanceDate: "Mar. 6, 2026",
     youtubeLink: "https://www.youtube.com/embed/E1bZM2YPPFk?si=GR-O9jz7uIVVJ8Ft"
   },
+  {
+    title: "LCTV Telethon '26 Musical Act - N.T.R. (No Talent Required)",
+    description: "Performing The Car's \"Let's Go\" and Tom Petty's \"Change of Heart,\" with Mark Crory on piano and Don Woodward on drums.",
+    performanceDate: "Nov. 19, 2026",
+    youtubeLink: "https://www.youtube.com/embed/-uBTIvYLhvM?si=IPUhAZUvVB_xNFcS"
+  },
+  {
+    title: "LCTV Telethon '26 Musical Act",
+    description: "Performing Tal Bachman's \"She's So High\" and original song \"Open Wide For You\".",
+    performanceDate: "Nov. 19, 2026",
+    youtubeLink: "https://www.youtube.com/embed/hqYzOa-NSz4?si=O5Fk_3phbz1FIX-m"
+  },
 ];
 
 export default livePerformances;
