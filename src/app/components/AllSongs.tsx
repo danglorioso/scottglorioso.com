@@ -3,20 +3,29 @@
 	import allSongData from "../data/allSongData";
 	import PlayButton from "./PlayButton";
 
-	export default function AllSongs() {
-	// Sort by song title alphabetically
-	const songs = Object.entries(allSongData).sort((a, b) => a[1].title.localeCompare(b[1].title));
+	interface AllSongsProps {
+		latest?: number; // Show only this many of the newest songs, with a link to the full list
+	}
+
+	export default function AllSongs({ latest }: AllSongsProps) {
+	// Newest release first (songs on the same release keep track order), or alphabetically by title
+	const songs = Object.entries(allSongData).sort((a, b) =>
+		latest
+			? new Date(b[1].releaseDate).getTime() - new Date(a[1].releaseDate).getTime()
+			: a[1].title.localeCompare(b[1].title)
+	);
 	const queue = songs.map(([songKey]) => songKey);
+	const Heading = latest ? "h2" : "h1";
 
 	return (
 		<div>
-			<h1 className="text-4xl font-bold text-red-500 mb-8 text-center">
-				All Songs
-			</h1>
+			<Heading className="text-4xl font-bold text-red-500 mb-8 text-center">
+				{latest ? "Latest Songs" : "All Songs"}
+			</Heading>
 		
 			<div className="space-y-8">
 				{/* Iterate over each song to display */}
-				{songs.map(([songKey, song]) => (
+				{songs.slice(0, latest).map(([songKey, song]) => (
 					<div
 					key={songKey} // Use the song key for the key prop
 					className="flex flex-col sm:flex-row items-center gap-4 p-4 bg-neutral-900 rounded-xl shadow-lg"
@@ -38,7 +47,7 @@
 					<div className="flex-1 w-full flex flex-col items-center sm:items-start text-center sm:text-left">
 					<Link href={`/songs/${songKey}`}>
 						<h3 className="text-2xl font-bold">{song.title}</h3>
-						<p className="text-lg text-gray-400">{song.artist}</p>
+						<p className="text-lg text-gray-400">{song.album}</p>
 					</Link>
 					</div>
 
@@ -51,6 +60,17 @@
 					</div>
 				))}
 		</div>
+
+		{latest && (
+			<div className="mt-8 text-center">
+				<Link
+				href="/songs"
+				className="inline-block bg-neutral-800 hover:bg-neutral-700 text-white font-semibold py-3 px-8 rounded-lg transition duration-300"
+				>
+					View all {songs.length} songs
+				</Link>
+			</div>
+		)}
 	</div>
 	);
 	}

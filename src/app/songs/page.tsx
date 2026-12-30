@@ -1,5 +1,11 @@
+import type { Metadata } from "next";
 import React from "react";
 import AllSongs from "../components/AllSongs";
+
+export const metadata: Metadata = {
+  title: "All Songs - Scott Glorioso",
+  description: "Listen to every song by Scott Glorioso, with lyrics and credits.",
+};
 
 const AllSongsPage: React.FC = () => {
   return (

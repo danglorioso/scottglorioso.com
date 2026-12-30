@@ -48,7 +48,7 @@ const AlbumPage: React.FC<AlbumPageProps> = ({ album }) => {
           <h1 className="text-5xl font-bold text-red-500 mb-3">{album.title}</h1>
           <h2 className="text-2xl font-semibold mb-6">{album.artist}</h2>
           <p className="text-lg text-gray-400 mb-8">{album.description}</p>
-          <p className="text-sm text-neutral-500 mb-4">Released: {album.releaseDate}</p>
+          <p className="text-sm text-neutral-400 mb-4">Released: {album.releaseDate}</p>
 
           {/* Track List */}
           <div>
@@ -60,7 +60,7 @@ const AlbumPage: React.FC<AlbumPageProps> = ({ album }) => {
                   <Link href={`/songs/${track.id}`} className="block flex-1 min-w-0">
                     <div className="flex justify-between items-center gap-4 px-4 py-5">
                       <div className="flex items-center space-x-4">
-                        <span className="text-sm text-neutral-500">{index + 1}.</span>
+                        <span className="text-sm text-neutral-400">{index + 1}.</span>
                         <span className="text-lg text-gray-300">{track.title}</span>
                       </div>
                       <span className="flex-shrink-0 text-red-500 hover:text-red-400 font-semibold">

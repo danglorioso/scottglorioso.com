@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import React from "react";
+
+export const metadata: Metadata = {
+  title: "Store - Scott Glorioso",
+  description: "Scott Glorioso store, coming soon.",
+};
 
 export default function Page() {
     return (

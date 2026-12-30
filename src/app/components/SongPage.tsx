@@ -72,16 +72,16 @@ const SongPage: React.FC<SongPageProps> = ({ songId, song, queue }) => {
           {/* Release Date and Copyright */}
           <div className="mt-6">
             {writtenDate && (
-              <p className="mt-6 text-sm text-gray-500">
+              <p className="mt-6 text-sm text-gray-400">
                 Written: {writtenDate}
               </p>
             )}
             {releaseDate && (
-              <p className="mb-1 text-sm text-gray-500">
+              <p className="mb-1 text-sm text-gray-400">
                 Released: {releaseDate}
               </p>
             )}
-            <p className="mt-1 text-sm text-gray-500">{copyright}</p>
+            <p className="mt-1 text-sm text-gray-400">{copyright}</p>
           </div>
         </div>
       </div>

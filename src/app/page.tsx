@@ -7,7 +7,7 @@ export default function Home() {
     <div className="bg-black text-white max-w-screen-xl px-8 pb-12 mx-auto min-h-screen">
       <Bio />
       <LatestAlbums />
-      <AllSongs />
+      <AllSongs latest={5} />
     </div>
   );
 }

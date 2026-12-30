@@ -82,6 +82,8 @@ export default function Header() {
       <div className="sm:ml-6 flex-shrink-0 flex justify-end md:hidden">
         <button
           onClick={toggleMenu}
+          aria-label="Menu"
+          aria-expanded={isMenuOpen}
           className="text-white hover:text-red-500 transition-colors duration-300 text-2xl border p-2"
         >
           {isMenuOpen ? <FaTimes /> : <FaBars />}
@@ -103,6 +105,7 @@ export default function Header() {
           <div className="flex justify-end p-4">
             <button
               onClick={closeMenu}
+              aria-label="Close menu"
               className="text-white hover:text-red-500 transition-colors duration-300 text-2xl"
             >
               <FaTimes />

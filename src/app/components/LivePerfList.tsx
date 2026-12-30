@@ -21,7 +21,7 @@ const LivePerformanceList: React.FC<LivePerformanceListProps> = ({ performances 
               <div className="flex-1 mx-6 my-2">
                 <h3 className="text-3xl font-bold text-red-500 mb-3">{performance.title}</h3>
                 <p className="text-lg text-gray-400 mb-4">{performance.description}</p>
-                <p className="text-sm text-neutral-500 mb-4">Performed {performance.performanceDate}.</p>
+                <p className="text-sm text-neutral-400 mb-4">Performed {performance.performanceDate}.</p>
               </div>
 
               {/* YouTube Video Section */}

@@ -17,7 +17,7 @@ export default function Footer() {
         </a>
         .
       </p>
-      <p className="text-sm text-neutral-500 leading-tight">
+      <p className="text-sm text-neutral-400 leading-tight">
         Copyright © {new Date().getFullYear()}. All rights reserved.
       </p>
     </footer>
