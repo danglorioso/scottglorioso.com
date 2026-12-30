@@ -29,7 +29,7 @@ const SongPage: React.FC<SongPageProps> = ({ songId, song, queue }) => {
   } = song;
 
   return (
-    <div className="bg-black text-white py-8 max-w-screen-lg mx-auto px-8 xl:px-0">
+    <div className="bg-black text-white py-8 max-w-screen-lg mx-auto px-4 sm:px-8 xl:px-0">
       
       {/* Back to Album Button */}
       <div className="w-full">
@@ -88,20 +88,20 @@ const SongPage: React.FC<SongPageProps> = ({ songId, song, queue }) => {
 
       {/* Streaming Links */}
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-red-500 mb-4 text-center">
+        <h2 className="text-2xl font-semibold text-white mb-4 text-center">
           Stream On
         </h2>
-        <div className="flex flex-col sm:flex-row justify-center gap-4">
+        <div className="grid grid-cols-2 md:flex md:justify-center gap-3 md:gap-4">
           {streamingLinks.map((platform) => (
             <a
               key={platform.name}
               href={platform.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-neutral-800 hover:bg-neutral-700 p-4 rounded-lg transition hover:scale-105 justify-center"
+              className="flex items-center gap-2 bg-neutral-800 hover:bg-neutral-700 p-3 md:p-4 rounded-lg transition hover:scale-105 justify-center last:odd:col-span-2"
             >
-              <platform.icon className="text-3xl text-red-500" />
-              <span className="font-medium">{platform.name}</span>
+              <platform.icon className="text-2xl md:text-3xl flex-shrink-0 text-red-500" />
+              <span className="text-sm md:text-base font-medium">{platform.name}</span>
             </a>
           ))}
         </div>
@@ -109,7 +109,7 @@ const SongPage: React.FC<SongPageProps> = ({ songId, song, queue }) => {
 
       {/* Credits */}
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-red-500 mb-4">Credits</h2>
+        <h2 className="text-2xl font-semibold text-white mb-4">Credits</h2>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-gray-300">
           {credits.map((credit, index) => (
             <div key={index} className="flex flex-col">
@@ -122,7 +122,7 @@ const SongPage: React.FC<SongPageProps> = ({ songId, song, queue }) => {
 
       {/* Lyrics */}
       <section className="mt-12">
-        <h2 className="text-2xl font-semibold text-red-500 mb-4">Lyrics</h2>
+        <h2 className="text-2xl font-semibold text-white mb-4">Lyrics</h2>
         <pre className="whitespace-pre-wrap bg-neutral-900 p-4 rounded-lg shadow-md text-gray-300">
           {lyrics}
         </pre>

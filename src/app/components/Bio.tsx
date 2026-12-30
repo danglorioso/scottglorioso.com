@@ -6,7 +6,7 @@ import StreamOn from './StreamOn';
 
 export default function Bio() {
   return (
-    <section className="flex flex-col md:flex-row items-center bg-neutral-900 outline outline-neutral-800 p-10 mt-14 rounded-xl shadow-lg max-w-screen-xl mx-auto">
+    <section className="flex flex-col md:flex-row items-center bg-neutral-900 outline outline-neutral-800 p-5 sm:p-10 mt-6 sm:mt-14 rounded-xl shadow-lg max-w-screen-xl mx-auto">
         {/* Image Section */}
         <div className="w-full md:w-1/3 flex-shrink-0 mb-6 md:mb-0">
             <Image
@@ -20,7 +20,7 @@ export default function Bio() {
 
         {/* Text Section */}
         <div className="w-full md:w-2/3 md:pl-8 flex flex-col">
-            <h2 className="text-5xl font-bold text-red-500 mb-4">Scott Glorioso</h2>
+            <h2 className="text-4xl sm:text-5xl font-bold text-red-500 mb-4">Scott Glorioso</h2>
             <p className="text-gray-400 mb-6 leading-relaxed">
                 Scott Glorioso is a lifelong music enthusiast with a passion for crafting catchy, well-produced rock and pop. An accomplished songwriter, producer, recording engineer, and artist, Scott has built a catalog of over 150 original tracks written, recorded, and produced in his personal studio. He prides himself on blending sharp production with melodic hooks, a pairing that reflects a deep love for music. Beyond his own work, Scott also collaborates with other artists, offering recording and production services for a variety of projects across the local music scene.
             </p>

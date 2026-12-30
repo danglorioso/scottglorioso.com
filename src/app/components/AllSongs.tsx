@@ -19,43 +19,48 @@
 
 	return (
 		<div>
-			<Heading className="text-4xl font-bold text-red-500 mb-8 text-center">
+			<Heading className="text-3xl sm:text-4xl font-bold text-red-500 mb-6 sm:mb-8 text-center">
 				{latest ? "Latest Songs" : "All Songs"}
 			</Heading>
 		
-			<div className="space-y-8">
+			<div className="space-y-3">
 				{/* Iterate over each song to display */}
 				{songs.slice(0, latest).map(([songKey, song]) => (
 					<div
 					key={songKey} // Use the song key for the key prop
-					className="flex flex-col sm:flex-row items-center gap-4 p-4 bg-neutral-900 rounded-xl shadow-lg"
+					className="flex items-center gap-3 sm:gap-4 p-3 sm:px-4 bg-neutral-900 rounded-xl shadow-lg"
 					>
 					{/* Link to Full Song Page via Album Cover */}
-					<Link href={`/songs/${songKey}`}>
+					<Link href={`/songs/${songKey}`} className="flex-shrink-0">
 						<Image
 						src={song.coverImage}
 						alt={`${song.title} Album Cover`}
-						width={175}
-						height={175}
-						className="rounded-lg shadow-lg"
+						width={64}
+						height={64}
+						className="rounded-md"
 						/>
 					</Link>
 
 					<PlayButton songId={songKey} title={song.title} queue={queue} />
 
 					{/* Song Info */}
-					<div className="flex-1 w-full flex flex-col items-center sm:items-start text-center sm:text-left">
-					<Link href={`/songs/${songKey}`}>
-						<h3 className="text-2xl font-bold">{song.title}</h3>
-						<p className="text-lg text-gray-400">{song.album}</p>
+					<div className="flex-1 min-w-0">
+					<Link href={`/songs/${songKey}`} className="block">
+						<h3 className="text-lg sm:text-xl font-bold leading-snug">{song.title}</h3>
+						<p className="text-sm sm:text-base text-gray-400">{song.album}</p>
+					</Link>
+					{/* Phones: text link here, since a button would squeeze the title */}
+					<Link href={`/songs/${songKey}`} className="sm:hidden inline-block py-1 text-sm text-gray-300 underline underline-offset-2">
+						Lyrics & Credits
 					</Link>
 					</div>
 
 					{/* Button for Full Song Page */}
-					<Link href={`/songs/${songKey}`}>
-						<button className="bg-red-500 text-white py-2 px-6 rounded-lg hover:bg-red-600 focus:outline-none transition duration-300 ease-in-out">
-			        		Lyrics & Credits
-						</button>
+					<Link
+					href={`/songs/${songKey}`}
+					className="hidden sm:block flex-shrink-0 bg-neutral-800 hover:bg-neutral-700 text-gray-200 py-2 px-5 rounded-lg transition duration-300"
+					>
+						Lyrics & Credits
 					</Link>
 					</div>
 				))}

@@ -7,8 +7,8 @@ interface LivePerformanceListProps {
 
 const LivePerformanceList: React.FC<LivePerformanceListProps> = ({ performances }) => {
   return (
-    <div className="bg-black text-white px-8 py-12 max-w-screen-xl mx-auto min-h-screen">
-      <h1 className="text-4xl font-bold text-red-500 mb-8 text-center">Live Performances</h1>
+    <div className="bg-black text-white px-4 sm:px-8 py-8 sm:py-12 max-w-screen-xl mx-auto min-h-screen">
+      <h1 className="text-3xl sm:text-4xl font-bold text-red-500 mb-6 sm:mb-8 text-center">Live Performances</h1>
       <div className="space-y-8">
         {[...performances]
           .reverse() // Print in reverse order
@@ -18,10 +18,10 @@ const LivePerformanceList: React.FC<LivePerformanceListProps> = ({ performances 
               className="flex flex-col md:flex-row items-center gap-4 p-4 bg-neutral-900 rounded-xl shadow-lg"
             >
               {/* Text Information Section */}
-              <div className="flex-1 mx-6 my-2">
-                <h3 className="text-3xl font-bold text-red-500 mb-3">{performance.title}</h3>
-                <p className="text-lg text-gray-400 mb-4">{performance.description}</p>
-                <p className="text-sm text-neutral-400 mb-4">Performed {performance.performanceDate}.</p>
+              <div className="w-full md:w-auto md:flex-1 md:mx-4">
+                <h3 className="text-xl lg:text-2xl font-bold text-white mb-2">{performance.title}</h3>
+                <p className="text-base text-gray-400 mb-3">{performance.description}</p>
+                <p className="text-sm text-neutral-400">Performed {performance.performanceDate}.</p>
               </div>
 
               {/* YouTube Video Section */}

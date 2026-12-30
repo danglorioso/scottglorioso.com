@@ -37,7 +37,7 @@ export default function Header() {
   return (
     // React fragments to wrap JSX elements
     <>
-    <header className="bg-black rounded-lg mx-auto max-w-screen-xl px-6 py-4 flex items-center justify-between mt-2">
+    <header className="bg-black rounded-lg mx-auto max-w-screen-xl px-4 sm:px-6 py-4 flex items-center justify-between mt-2">
       {/* Logo and Tagline */}
       <div className="sm:mt-4 pr-6 sm:pr-0 cursor-pointer">
         <LogoTagline />
@@ -46,7 +46,7 @@ export default function Header() {
       {/* Navigation Links */}
       <nav className="flex-grow flex justify-center">
           {/* Desktop Navigation */}
-          <div className="hidden md:flex flex-wrap justify-center text-center gap-x-2 gap-y-1 bg-black/50 rounded-full px-3 py-2 backdrop-blur-sm">
+          <div className="hidden lg:flex justify-center text-center gap-x-2 gap-y-1 bg-black/50 rounded-full px-3 py-2 backdrop-blur-sm">
             {navItems.map((item) => {
               const active = isActive(item.href);
               return (
@@ -54,7 +54,7 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   className={`
-                    relative px-4 py-2 rounded-full text-md font-medium transition-all duration-300 ease-in-out flex items-center justify-center
+                    relative px-3 xl:px-4 py-2 whitespace-nowrap rounded-full text-md font-medium transition-all duration-300 ease-in-out flex items-center justify-center
                     ${active 
                       ? 'text-red-500 hover:bg-red-600/20 hover:scale-100' 
                       : 'text-gray-300 hover:text-white hover:bg-red-600/20 hover:scale-100'
@@ -79,12 +79,12 @@ export default function Header() {
       </div>
 
       {/* Mobile Hamburger Button */}
-      <div className="sm:ml-6 flex-shrink-0 flex justify-end md:hidden">
+      <div className="sm:ml-6 flex-shrink-0 flex justify-end lg:hidden">
         <button
           onClick={toggleMenu}
           aria-label="Menu"
           aria-expanded={isMenuOpen}
-          className="text-white hover:text-red-500 transition-colors duration-300 text-2xl border p-2"
+          className="text-white hover:text-red-500 transition-colors duration-300 text-2xl rounded-lg bg-neutral-800 hover:bg-neutral-700 p-2.5"
         >
           {isMenuOpen ? <FaTimes /> : <FaBars />}
         </button>
@@ -93,7 +93,7 @@ export default function Header() {
     
     {/* Mobile Menu Overlay */}
     {isMenuOpen && (
-      <div className="fixed inset-0 z-50 md:hidden">
+      <div className="fixed inset-0 z-50 lg:hidden">
         {/* Backdrop */}
         <div 
           className="absolute inset-0 bg-black/80 backdrop-blur-sm"
