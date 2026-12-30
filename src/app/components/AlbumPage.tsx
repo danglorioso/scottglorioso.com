@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import { Album } from "../types/album";
 import Link from "next/link";
+import PlayButton from "./PlayButton";
 
 // Define the prop type for the AlbumPage component
 interface AlbumPageProps {
@@ -9,6 +10,8 @@ interface AlbumPageProps {
 }
 
 const AlbumPage: React.FC<AlbumPageProps> = ({ album }) => {
+  const queue = album.tracks.map((track) => track.id);
+
   return (
     <div className="bg-black text-white px-8 py-12 max-w-screen-xl mx-auto min-h-screen">
       <div className="flex flex-col md:flex-row gap-12 items-start">
@@ -52,14 +55,15 @@ const AlbumPage: React.FC<AlbumPageProps> = ({ album }) => {
             <h3 className="text-3xl font-semibold text-red-500 mb-4">Track List</h3>
             <ul className="space-y-4">
               {album.tracks.map((track, index) => (
-                <li key={track.id}>
-                  <Link href={`/songs/${track.id}`} className="block">
-                    <div className="flex justify-between items-center bg-neutral-800 p-4 rounded-lg hover:bg-neutral-700 transition cursor-pointer">
+                <li key={track.id} className="flex items-center bg-neutral-800 pl-4 rounded-lg hover:bg-neutral-700 transition">
+                  <PlayButton songId={track.id} title={track.title} queue={queue} />
+                  <Link href={`/songs/${track.id}`} className="block flex-1 min-w-0">
+                    <div className="flex justify-between items-center gap-4 px-4 py-5">
                       <div className="flex items-center space-x-4">
                         <span className="text-sm text-neutral-500">{index + 1}.</span>
                         <span className="text-lg text-gray-300">{track.title}</span>
                       </div>
-                      <span className="text-red-500 hover:text-red-400 font-semibold">
+                      <span className="flex-shrink-0 text-red-500 hover:text-red-400 font-semibold">
                         View Song
                       </span>
                     </div>

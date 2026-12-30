@@ -2,14 +2,17 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Song } from "../types/song";
+import PlayButton from "./PlayButton";
 
 // Define the prop type for the SongPage component
 interface SongPageProps {
+  songId: string;
   song: Song;
+  queue: string[]; // Song IDs that previous/next step through
 }
 
 // Main component for the song page
-const SongPage: React.FC<SongPageProps> = ({ song }) => {
+const SongPage: React.FC<SongPageProps> = ({ songId, song, queue }) => {
   // Destructure song object (import props)
   const {
     coverImage,
@@ -62,13 +65,9 @@ const SongPage: React.FC<SongPageProps> = ({ song }) => {
           </p>
 
           {/* Player */}
-          <audio
-            controls
-            className="mt-10 w-full outline-none rounded-md"
-          >
-            <source src={song.audioFile} type="audio/mpeg" />
-            Your browser does not support the audio element.
-          </audio>
+          <div className="mt-8">
+            <PlayButton songId={songId} title={title} queue={queue} showLabel />
+          </div>
 
           {/* Release Date and Copyright */}
           <div className="mt-6">

@@ -1,8 +1,13 @@
 	import Link from "next/link";
 	import Image from "next/image";
 	import allSongData from "../data/allSongData";
+	import PlayButton from "./PlayButton";
 
 	export default function AllSongs() {
+	// Sort by song title alphabetically
+	const songs = Object.entries(allSongData).sort((a, b) => a[1].title.localeCompare(b[1].title));
+	const queue = songs.map(([songKey]) => songKey);
+
 	return (
 		<div>
 			<h1 className="text-4xl font-bold text-red-500 mb-8 text-center">
@@ -10,14 +15,8 @@
 			</h1>
 		
 			<div className="space-y-8">
-				{/* Use Object.entries to iterate over the songs and sort alphabetically by title */}
-				{Object.entries(allSongData)
-
-				// Sort by song title alphabetically
-				.sort((a, b) => a[1].title.localeCompare(b[1].title)) 
-
-				// Iterate over each song to display
-				.map(([songKey, song]) => (
+				{/* Iterate over each song to display */}
+				{songs.map(([songKey, song]) => (
 					<div
 					key={songKey} // Use the song key for the key prop
 					className="flex flex-col sm:flex-row items-center gap-4 p-4 bg-neutral-900 rounded-xl shadow-lg"
@@ -33,18 +32,14 @@
 						/>
 					</Link>
 
+					<PlayButton songId={songKey} title={song.title} queue={queue} />
+
 					{/* Song Info */}
 					<div className="flex-1 w-full flex flex-col items-center sm:items-start text-center sm:text-left">
 					<Link href={`/songs/${songKey}`}>
 						<h3 className="text-2xl font-bold">{song.title}</h3>
 						<p className="text-lg text-gray-400">{song.artist}</p>
 					</Link>
-
-						{/* Audio Player */}
-						<audio controls className="mt-2 w-full outline-none rounded-md">
-						<source src={song.audioFile} type="audio/mpeg" />
-                            Your browser does not support the audio element.
-						</audio>
 					</div>
 
 					{/* Button for Full Song Page */}

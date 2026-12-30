@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import SongPage from "../../components/SongPage";
 import { notFound } from "next/navigation";
 import allSongData from "../../data/allSongData";
+import allAlbumData from "../../data/allAlbumData";
 
 // Generate metadata dynamically for each song
 export async function generateMetadata(props: { params: Promise<{ songName: string }> }): Promise<Metadata> {
@@ -32,6 +33,9 @@ export default async function SongNamePage(props: { params: Promise<{ songName: 
 
   if (!song) { notFound(); }
 
+  // Previous/next in the player step through the song's album
+  const queue = allAlbumData[song.albumId]?.tracks.map((track) => track.id) ?? [songName];
+
   // Render SongPage component using song's props
-  return <SongPage song={song} />;
+  return <SongPage songId={songName} song={song} queue={queue} />;
 }

@@ -4,6 +4,9 @@ import { Rubik } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import PlayerProvider from "./components/PlayerProvider";
+import allSongData from "./data/allSongData";
+import { Track } from "./types/track";
 import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -18,6 +21,14 @@ export const metadata: Metadata = {
   description: "Singer, Songwriter, Sound Engineer, Producer",
 };
 
+// Only the fields the audio player needs, since these are sent to the browser
+const tracks: Record<string, Track> = Object.fromEntries(
+  Object.entries(allSongData).map(([id, { title, album, artist, coverImage, audioFile }]) => [
+    id,
+    { id, title, album, artist, coverImage, audioFile },
+  ])
+);
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -28,6 +39,7 @@ export default function RootLayout({
       <body
         className={`${rubik.variable} bg-black antialiased flex flex-col min-h-screen`}
       >
+        <PlayerProvider tracks={tracks}>
         {/* Header */}
         <div className="flex-shrink-0">
           <Header />
@@ -40,7 +52,8 @@ export default function RootLayout({
         <div className="flex-shrink-0">
           <Footer />
         </div>
-      
+        </PlayerProvider>
+
         {/* Analytics */}
         <Analytics />
       </body>
