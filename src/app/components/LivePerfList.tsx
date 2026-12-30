@@ -29,6 +29,7 @@ const LivePerformanceList: React.FC<LivePerformanceListProps> = ({ performances 
                 {/* Responsive Aspect Ratio Container */}
                 <div className="relative w-full aspect-video bg-black rounded-lg">
                   <iframe
+                    loading="lazy"
                     src={performance.youtubeLink}
                     title={`YouTube video for ${performance.title}`}
                     className="absolute top-0 left-0 w-full h-full rounded-lg"

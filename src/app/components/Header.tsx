@@ -15,8 +15,8 @@ export default function Header() {
     { href: '/songs', label: 'All Songs' },
     { href: '/albums/for-the-glory', label: 'For the Glory' },
     { href: '/albums/my-kind-of-success', label: 'My Kind of Success' },
-    { href: '/live', label: 'Live' },
-    { href: '/store', label: 'Store' }
+    { href: '/live', label: 'Live' }
+    // Add { href: '/store', label: 'Store' } back when the store opens
   ];
 
   const isActive = (href: string) => {
@@ -39,7 +39,7 @@ export default function Header() {
     <>
     <header className="bg-black rounded-lg mx-auto max-w-screen-xl px-6 py-4 flex items-center justify-between mt-2">
       {/* Logo and Tagline */}
-      <div className="mt-4 pr-6 sm:pr-0 cursor-pointer">
+      <div className="sm:mt-4 pr-6 sm:pr-0 cursor-pointer">
         <LogoTagline />
       </div>
 
@@ -68,8 +68,8 @@ export default function Header() {
           </div>
         </nav>
 
-      {/* Desktop Icons */}
-      <div className="flex items-center space-x-4">
+      {/* Streaming Icons (in the hamburger menu on phones) */}
+      <div className="hidden sm:flex items-center space-x-4">
         <a href="/apple-music" target="_blank" className="text-white hover:text-gray-400 hover:scale-110 text-3xl duration-300 mr-1">
           <FaApple />
         </a>
@@ -79,10 +79,10 @@ export default function Header() {
       </div>
 
       {/* Mobile Hamburger Button */}
-      <div className="ml-6 flex-1 flex justify-end md:hidden">
+      <div className="sm:ml-6 flex-shrink-0 flex justify-end md:hidden">
         <button
           onClick={toggleMenu}
-          className="text-white hover:text-red-500 transition-colors duration-300 text-2xl border p-2 mr-4"
+          className="text-white hover:text-red-500 transition-colors duration-300 text-2xl border p-2"
         >
           {isMenuOpen ? <FaTimes /> : <FaBars />}
         </button>
